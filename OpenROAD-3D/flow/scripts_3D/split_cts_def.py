@@ -10,8 +10,8 @@ except KeyError:
 
 gp_out_file = f"{results_dir}/4_1_cts.def"
 
-upper_def = ''
-bottom_def = ''
+upper_def = []
+bottom_def = []
 with open(gp_out_file, 'r', encoding='utf-8') as def_file:
         part = False
         indicator = False
@@ -44,18 +44,18 @@ with open(gp_out_file, 'r', encoding='utf-8') as def_file:
                 else:
                     indicator = 'all'
             if indicator == 'bottom':
-                bottom_def += line
+                bottom_def.append(line)
             if indicator == 'upper':
-                upper_def += line
+                upper_def.append(line)
             if indicator == 'all':
-                bottom_def += line
-                upper_def += line
+                bottom_def.append(line)
+                upper_def.append(line)
             if 'END NETS' in line:
                 net_part = False
 
 # pdb.set_trace()
 with open(f"{results_dir}/upper.def", 'w', encoding='utf-8') as def_file:
-    def_file.write(upper_def)
+    def_file.writelines(upper_def)
 
 with open(f"{results_dir}/bottom.def", 'w', encoding='utf-8') as def_file:
-    def_file.write(bottom_def)
+    def_file.writelines(bottom_def)
